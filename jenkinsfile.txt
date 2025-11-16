@@ -4,16 +4,20 @@ pipeline {
         maven 'Maven_3_9_11'
     }
     stages {
-        stage('Build with Maven') {
+        stage('Checkout') {
             steps {
-                sh 'mvn clean install -DskipTests'
-		echo 'Building'
+                checkout scm // Checkout code from SCM
             }
         }
-	stage('Test') {
+        stage('Build') {
             steps {
-                echo 'Testing..'
+                sh 'mvn compile'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'mvn test'
             }
         }
     }
-    // ... other stages (Test, Deploy)
+}
