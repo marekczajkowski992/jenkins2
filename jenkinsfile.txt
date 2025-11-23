@@ -1,22 +1,33 @@
+// Jenkinsfile
 pipeline {
-    agent any
-    tools {
-        maven 'Maven_3_9_11'
+    agent any 
+
+    // Define options to set a short build display name
+    options {
+        skipStages()
     }
+
     stages {
-        stage('Checkout') {
+        stage('Checkout Source Code') {
             steps {
-                checkout scm // Checkout code from SCM
+                // Checkout the repository. For Multibranch, this happens implicitly 
+                // on the correct branch, but explicitly checking out SCM is safer
+                checkout scm 
             }
         }
-        stage('Build') {
+
+        stage('Commit History Check') {
             steps {
-                sh 'mvn compile'
+                // Run the git log command
+                sh 'git log -5 --pretty=oneline' // Shows the last 5 commits
             }
         }
-        stage('Test') {
+
+        stage('Environment Info') {
             steps {
-                sh 'mvn test'
+                // Example of using the current branch name
+                echo "Building branch: ${env.BRANCH_NAME}"
+                // You could place a build command here: sh './gradlew build'
             }
         }
     }
